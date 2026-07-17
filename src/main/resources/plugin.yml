@@ -1,0 +1,32 @@
+name: SlimeWalls
+version: '${version}'
+main: dev.genesi.slimewalls.SlimeWallsPlugin
+api-version: '26.1'
+authors: [Genesi]
+description: MineClub-style Slime Walls — dodge moving slime walls, last team standing.
+softdepend: [Vault]
+
+commands:
+  slimewalls:
+    description: Join or leave a Slime Walls game.
+    usage: /slimewalls <join|leave|start|points|arenas|info|help>
+    aliases: [sw, slimewall]
+  slimewallsadmin:
+    description: Admin setup and control for Slime Walls arenas.
+    usage: /slimewallsadmin <subcommand>
+    aliases: [swadmin, swa]
+    permission: slimewalls.admin
+
+permissions:
+  slimewalls.use:
+    description: Join and play Slime Walls arenas.
+    default: true
+  slimewalls.points:
+    description: View your arcade points balance.
+    default: true
+  slimewalls.admin:
+    description: Manage arenas, force games, and redeem points.
+    default: op
+  slimewalls.bypass.fee:
+    description: Join without paying the entry fee.
+    default: false

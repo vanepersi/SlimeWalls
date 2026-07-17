@@ -1,0 +1,128 @@
+# Wall patterns for Slime Walls
+# Each pattern is a list of rows (top → bottom). '#' = solid slime, ' ' or '.' = hole.
+# Width should roughly match your platform width in blocks; patterns are centered/cropped
+# to the current playable platform width and height at spawn time.
+#
+# weight: relative chance when picking a random wall
+# tags: optional filters (jump, crouch, stand, tight)
+
+patterns:
+  stand-center:
+    weight: 10
+    tags: [stand]
+    rows:
+      - "###############"
+      - "###############"
+      - "#####     #####"
+      - "#####     #####"
+      - "#####     #####"
+      - "###############"
+      - "###############"
+
+  crouch-gap:
+    weight: 10
+    tags: [crouch]
+    rows:
+      - "###############"
+      - "###############"
+      - "###############"
+      - "###############"
+      - "###############"
+      - "#####     #####"
+      - "#####     #####"
+
+  jump-gap:
+    weight: 10
+    tags: [jump]
+    rows:
+      - "#####     #####"
+      - "#####     #####"
+      - "###############"
+      - "###############"
+      - "###############"
+      - "###############"
+      - "###############"
+
+  left-door:
+    weight: 8
+    tags: [stand]
+    rows:
+      - "###############"
+      - "###     #######"
+      - "###     #######"
+      - "###     #######"
+      - "###     #######"
+      - "###############"
+      - "###############"
+
+  right-door:
+    weight: 8
+    tags: [stand]
+    rows:
+      - "###############"
+      - "#######     ###"
+      - "#######     ###"
+      - "#######     ###"
+      - "#######     ###"
+      - "###############"
+      - "###############"
+
+  double-window:
+    weight: 7
+    tags: [stand, tight]
+    rows:
+      - "###############"
+      - "##   #####   ##"
+      - "##   #####   ##"
+      - "##   #####   ##"
+      - "###############"
+      - "###############"
+      - "###############"
+
+  snake:
+    weight: 6
+    tags: [tight]
+    rows:
+      - "###   #########"
+      - "###   #########"
+      - "#####   #######"
+      - "#####   #######"
+      - "#######   #####"
+      - "#######   #####"
+      - "#########   ###"
+
+  low-high:
+    weight: 6
+    tags: [jump, crouch]
+    rows:
+      - "########     ##"
+      - "########     ##"
+      - "###############"
+      - "###############"
+      - "##     ########"
+      - "##     ########"
+      - "###############"
+
+  pillars:
+    weight: 5
+    tags: [tight]
+    rows:
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+      - "# # # # # # # #"
+
+  full-almost:
+    weight: 3
+    tags: [tight]
+    rows:
+      - "###############"
+      - "###############"
+      - "####### #######"
+      - "###############"
+      - "###############"
+      - "###############"
+      - "###############"

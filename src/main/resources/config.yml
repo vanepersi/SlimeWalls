@@ -1,0 +1,159 @@
+# Slime Walls — MineClub-style Hole-in-the-Wall
+# Fully customizable. Reload with /slimewallsadmin reload
+
+min-players: 2
+max-players: 16
+
+# Lobby countdown once enough players have joined (seconds)
+lobby-countdown-seconds: 15
+
+# Pre-round countdown after teleport onto the platform (seconds)
+start-countdown-seconds: 5
+
+# Maximum round length (seconds). Survivors at the end get the survive bonus.
+round-duration-seconds: 210
+
+# Optional entry fee charged on join (Vault when available)
+entry-fee: 0.0
+
+# When true, players are split into teams of team-size. When false, free-for-all.
+team-mode: true
+team-size: 2
+# Team display colors cycle through this list (Bukkit ChatColor names / Adventure named colors)
+team-colors:
+  - RED
+  - BLUE
+  - GREEN
+  - YELLOW
+  - AQUA
+  - LIGHT_PURPLE
+  - GOLD
+  - WHITE
+
+# ---------------------------------------------------------------------------
+# Gameplay pacing
+# ---------------------------------------------------------------------------
+# How often a new wall wave spawns (seconds). Can decrease as difficulty rises.
+wall-spawn-interval-seconds: 4.0
+wall-spawn-interval-min-seconds: 1.6
+# Seconds between interval reductions
+wall-spawn-interval-ramp-seconds: 30
+wall-spawn-interval-ramp-amount: 0.35
+
+# Wall travel speed in blocks per second
+wall-speed: 4.5
+wall-speed-max: 11.0
+# Every wall-speed-ramp-seconds, increase speed (and award coins, max times below)
+wall-speed-ramp-seconds: 30
+wall-speed-ramp-amount: 0.85
+wall-speed-ramp-max-times: 5
+
+# Platform shrink (difficulty increase) — every N seconds, shrink playable area by this many blocks per side
+platform-shrink-interval-seconds: 60
+platform-shrink-blocks: 1
+platform-shrink-max-times: 2
+# Optionally break floor blocks outside the new bounds
+platform-break-on-shrink: true
+platform-break-material: AIR
+
+# How far below platform Y counts as fallen / eliminated
+void-below-platform: 3.0
+
+# Knockback when a solid wall cell hits a player (blocks/tick impulse)
+wall-hit-knockback: 1.35
+# If true, any solid hit eliminates immediately (classic). If false, only falling eliminates.
+eliminate-on-wall-hit: true
+
+# Freeze players in place briefly at round start
+freeze-during-countdown: true
+
+# Return players to lobby when eliminated / round ends
+teleport-on-end: true
+clear-inventory-on-join: true
+adventure-mode-during-game: true
+
+# ---------------------------------------------------------------------------
+# Wall visuals — BlockDisplay entities (NOT armor stands)
+# ---------------------------------------------------------------------------
+wall-display:
+  material: SLIME_BLOCK
+  # Slightly smaller than 1 so displays nest cleanly
+  block-scale: 0.98
+  glow: false
+  glow-color: LIME
+  view-range: 2.0
+  # Interpolation ticks when the wall moves (smoother client motion)
+  teleport-duration: 1
+
+# ---------------------------------------------------------------------------
+# Coins / arcade points (MineClub defaults)
+# Team coins are split evenly among living teammates at payout.
+# ---------------------------------------------------------------------------
+coins:
+  player-fall: 4
+  speed-increase: 6
+  difficulty-increase: 6
+  survive-round: 75
+  # Also store in points.yml for desk redemption
+  award-arcade-points: true
+
+# Optional Vault deposit / console commands after payout
+reward:
+  deposit-to-vault: false
+  # Placeholders: {player} {uuid} {coins} {arena} {place} {team}
+  commands: []
+
+# Action bar while alive
+action-bar: "&aSlime Walls &8| &e{alive} alive &8| &b{speed} b/s &8| &6{coins} coins &8| &f{time}s"
+
+messages:
+  prefix: "&8[&aSlime Walls&8] &r"
+  no-permission: "&cYou don't have permission."
+  players-only: "&cOnly players can use this command."
+  arena-not-found: "&cArena &e{arena}&c was not found."
+  arena-not-ready: "&cArena &e{arena}&c needs lobby, spectator, platform pos1 & pos2."
+  arena-busy: "&cArena &e{arena}&c is already in a round."
+  arena-full: "&cArena &e{arena}&c is full (&e{max}&c players)."
+  already-playing: "&cYou are already in a Slime Walls game."
+  not-playing: "&cYou are not in a Slime Walls game."
+  joined-waiting: "&aJoined &e{arena}&a (&f{count}/{max}&a). Waiting for players..."
+  lobby-countdown: "&eGame starts in &f{seconds}&e..."
+  need-more-players: "&cNeed at least &e{min}&c players to start."
+  left: "&eYou left Slime Walls."
+  player-left: "&e{player} &7left the lobby."
+  countdown: "&a{seconds}"
+  go: "&a&lDODGE!"
+  eliminated-wall: "&cA slime wall got you!"
+  eliminated-void: "&cYou fell off the platform!"
+  player-out: "&e{player} &7is out (&f{reason}&7)."
+  team-eliminated: "&cTeam &e{team}&c has been eliminated!"
+  coins-fall: "&6+{amount} &7coins (player fell)"
+  coins-speed: "&6+{amount} &7coins (walls faster)"
+  coins-difficulty: "&6+{amount} &7coins (platform shrinking)"
+  coins-survive: "&6+{amount} &7coins (survived the round)"
+  payout: "&aYou earned &e{coins}&a coins (&f{share}&a each from team pot &e{team-coins}&a)."
+  win-standing: "&aTeam &e{team}&a are the last standing!"
+  win-coins: "&6Most coins: &e{team}&6 with &e{coins}&6 team coins!"
+  game-over: "&aSlime Walls over! Last standing: &e{standing}&a | Most coins: &e{coins-winner}"
+  points-self: "&7Arcade points: &e{points}"
+  points-other: "&e{player}&7 has &e{points}&7 arcade points."
+  points-added: "&aAdded &e{amount}&a points to &e{player}&a. New balance: &e{points}"
+  points-removed: "&eRemoved &e{amount}&e points from &e{player}&e. New balance: &e{points}"
+  points-set: "&aSet &e{player}&a's points to &e{points}"
+  redeem-success: "&aRedeemed &e{amount}&a points from &e{player}&a. Remaining: &e{points}"
+  not-enough-points: "&c{player} only has &e{points}&c points."
+  arena-created: "&aCreated arena &e{arena}&a."
+  arena-deleted: "&aDeleted arena &e{arena}&a."
+  lobby-set: "&aSet lobby for &e{arena}&a."
+  spectator-set: "&aSet spectator spawn for &e{arena}&a."
+  pos1-set: "&aSet platform pos1 for &e{arena}&a."
+  pos2-set: "&aSet platform pos2 for &e{arena}&a."
+  fee-set: "&aEntry fee for &e{arena}&a set to &e{fee}&a."
+  reloaded: "&aConfiguration reloaded."
+  force-stopped: "&aForce-stopped the game in &e{arena}&a."
+  force-started: "&aForce-started &e{arena}&a."
+  economy-missing: "&cNo economy provider is available for entry fees."
+  not-enough-money: "&cYou need &e{amount}&c but only have &e{balance}&c."
+  team-assigned: "&7You are on team &e{team}&7."
+  shrink: "&cThe platform is shrinking!"
+  speed-up: "&eWalls are getting faster!"
